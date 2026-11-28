@@ -137,7 +137,7 @@ Strong success criteria let you loop independently. Weak criteria
   manifest.
 
 ### Key file
-- `default.xml` — the whole repository. A `<remote>`, a `<default>`, and five
+- `default.xml` — the whole repository. A `<remote>`, a `<default>`, and seven
   `<project>` entries.
 
 ### Reference sources

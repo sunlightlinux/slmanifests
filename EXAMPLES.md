@@ -4,7 +4,8 @@ Concrete manifest examples for each of the four principles in
 [CLAUDE.md](CLAUDE.md), grounded in real slmanifests scenarios (the `repo`
 tool, `default.xml`, release snapshots).
 
-> Derived from [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills)
+> Derived from
+> [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills)
 > (MIT). Examples rewritten for `repo` manifests + slmanifests.
 
 ---
@@ -64,7 +65,7 @@ questions are what matters, not which repo they are asked about.
 > "Faster sync" could mean several things, with different blast radius:
 >
 > 1. **Raise `sync-j`** — more parallel project fetches. Helps with many
->    projects; we only have five, so the win is small and it can hammer the
+>    projects; we only have seven, so the win is small and it can hammer the
 >    server.
 > 2. **Shallow clones** — `clone-depth="1"` per project (or `repo sync
 >    --depth=1`) skips history. Big disk/time win, but breaks `git log` and
@@ -111,7 +112,8 @@ userland"), add `groups=` *in place* when a second consumer actually needs it:
 <project name="slinstaller" path="src/installer" groups="userland" />
 ```
 
-Five lines, one file. Add `<include>` splitting when the manifest outgrows a
+One line per project, one file. Add `<include>` splitting when the manifest
+outgrows a
 screen, not before.
 
 ### Example 2 — Speculative Features
