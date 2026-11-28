@@ -1,31 +1,59 @@
 # slmanifests
 
-The [`repo`](https://gerrit.googlesource.com/git-repo) tool manifest for **Sunlight Linux** — a UEFI-only Linux distribution. This repository defines which Sunlight Linux source repositories make up a full checkout and at which revision they track.
+**The `repo` tool manifest for Sunlight Linux: one file, `default.xml`, that
+lists the seven repositories of a full source checkout and where each lands
+in the tree.** `repo init` plus `repo sync` clones all of them; nothing here
+is built or run.
 
-It contains a single source of truth: [`default.xml`](default.xml).
+| Project | Details |
+|---|---|
+| **Releases** | None. Every project tracks `main`; no `release-<tag>.xml` snapshot has been committed yet (see [Releases](#releases)) |
+| **Contract** | [CLAUDE.md](CLAUDE.md) — seven projects, one remote (`slgh`, HTTPS only), no pinned SHAs in `default.xml` |
+| **Requires** | Google's [`repo`](https://gerrit.googlesource.com/git-repo) tool and `git`; `xmllint` to validate an edit |
+| **License** | [Apache 2.0](LICENSE) |
+
+Sunlight Linux is a UEFI-only distribution based on Void Linux that runs
+[slinit](https://github.com/sunlightlinux/slinit) as PID 1. This repository
+is the entry point to all of it: the table below is a map of the projects,
+and `repo sync` is the one command that fetches them.
+
+**Deliberately out of scope:** `linux-sunlight` and `ci`, two other
+repositories of the organization. `linux-sunlight` is the standalone kernel
+source tree being retired at 7.4, replaced as the distribution's kernel path
+by `slkernel`; `ci` holds the Jenkins pipelines, separate from the GitHub
+Actions suites inside each project. Neither is part of a development
+checkout, and the manifest does not list them.
+
+> **New here?** Read the [Projects](#projects) table to see what each
+> repository is, then run the [Quick Start](#quick-start) and start in the
+> front page of the project you want to change.
 
 ## Quick Start
 
-Install `repo` (Google's multi-repository tool), then bootstrap a full Sunlight Linux tree:
+Install `repo`, then bootstrap a full Sunlight Linux tree:
 
 ```bash
 repo init -u https://github.com/sunlightlinux/slmanifests.git -b main
 repo sync -j4
 ```
 
-`repo init` clones this manifest; `repo sync` clones (or updates) every project it lists.
+`repo init` clones this manifest; `repo sync` clones (or updates) every
+project it lists.
 
 ## Projects
 
-| Project | Path | Purpose |
-|---------|------|---------|
-| `slkernel`    | `kernel`        | Kernel packaging / config |
-| `slpkgs`      | `pkgs`          | `void-packages` fork, rebranded to Sunlight Linux |
-| `slinit`      | `src/init`      | Init system / service manager (PID 1), written in Go |
-| `slinstaller` | `src/installer` | System installer |
-| `slpam`       | `src/pam`       | PAM module (`pam_slinit.so`) for slinit-logind, written in C |
-| `sldocs`      | `docs`          | Requirements, specs, plans, and the known-good distribution configuration |
-| `slmanifests` | `manifests`     | This manifest repo, checked out into the tree |
+| Project | Path | Language | Latest release | What it is |
+|---|---|---|---|---|
+| [slinit](https://github.com/sunlightlinux/slinit) | `src/init` | Go | v4.1.0; long-term support v4.0.6 | Init system and service manager (PID 1), dinit-compatible |
+| [slinstaller](https://github.com/sunlightlinux/slinstaller) | `src/installer` | Go | v2.3.1 | UEFI-only system installer; reads clr-installer's config format, written clean-room with clr-installer as a design reference only |
+| [slpam](https://github.com/sunlightlinux/slpam) | `src/pam` | C | v1.11.0 | PAM module (`pam_slinit.so`) that registers logins with slinit-logind; C because it is loaded into login, sshd, gdm and su |
+| [slkernel](https://github.com/sunlightlinux/slkernel) | `kernel` | none (packaging and CI) | tag `7.3.0-lowlatency-sunlight-nf5`, no GitHub release | Low-latency kernel recipe and patches; the source lives on the `next`, `next-full`, `mainline-check` and `mainline-check-full` branches |
+| [slpkgs](https://github.com/sunlightlinux/slpkgs) | `pkgs` | shell (xbps-src templates) | none | `void-packages` fork rebranded to Sunlight Linux; its package delta is not on a public branch yet |
+| [sldocs](https://github.com/sunlightlinux/sldocs) | `docs` | Markdown | none | Requirements, specs, plans, the known-good configuration and the record of bugs and fixes |
+| [slmanifests](https://github.com/sunlightlinux/slmanifests) | `manifests` | XML | none | This repository, checked out into the tree |
+
+Releases and tags as of 2026-11-28, from `git tag` in each checkout and `gh
+release list` / `gh api` on GitHub.
 
 After `repo sync` the tree looks like:
 
@@ -43,11 +71,22 @@ After `repo sync` the tree looks like:
 
 ## Branch Model
 
-Every project tracks **`main`** (no pinned SHAs). The remote `slgh` points at `https://github.com/sunlightlinux/`, and `repo sync` defaults to 4 parallel jobs.
+Every project tracks **`main`** (no pinned SHAs). The remote `slgh` points
+at `https://github.com/sunlightlinux/`, and `repo sync` defaults to 4
+parallel jobs.
+
+Tracking `main` does not always give you the project's content. In
+`slkernel` and `slpkgs`, `main` holds only the documentation and the CI that
+keeps the other branches current: the kernel source is on `next`,
+`next-full`, `mainline-check` and `mainline-check-full` of `slkernel`, and
+`slpkgs` mirrors void-packages on `mainline-check`. After `repo sync`,
+switch branches inside `kernel/` or `pkgs/` to work on them; the manifest
+does not select them.
 
 ## Releases
 
-For a reproducible, auditable build, snapshot the current state of every project into a pinned manifest:
+For a reproducible, auditable build, snapshot the current state of every
+project into a pinned manifest:
 
 ```bash
 repo manifest -r -o release-<tag>.xml
@@ -60,12 +99,15 @@ repo init -u https://github.com/sunlightlinux/slmanifests.git -m release-<tag>.x
 repo sync
 ```
 
-reproduces that exact tree.
+reproduces that exact tree. The snapshot must be committed to this
+repository (on `main`, the branch `repo init` uses by default) for the
+second command to find it. No snapshot has been committed so far, so today a
+checkout is always a tree of branch heads.
 
 ## Useful Commands
 
 | Command | What it does |
-|---------|--------------|
+|---|---|
 | `repo sync -j4`                | Clone/update all projects |
 | `repo manifest`                | Print the fully resolved manifest |
 | `repo manifest -r -o snap.xml` | Snapshot pinned SHAs into `snap.xml` |
@@ -74,10 +116,20 @@ reproduces that exact tree.
 
 ## Documentation
 
-- [CONTRIBUTING.md](CONTRIBUTING.md) — how to propose manifest changes
-- [SECURITY.md](SECURITY.md) — reporting security / supply-chain issues
-- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — community standards
-- [CLAUDE.md](CLAUDE.md) / [EXAMPLES.md](EXAMPLES.md) — guidelines for LLM-assisted edits to this manifest
+| Document | What it is |
+|---|---|
+| [default.xml](default.xml) | The manifest itself, with a usage comment at the top |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to propose a manifest change and validate it |
+| [SECURITY.md](SECURITY.md) | Reporting security and supply-chain issues |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Community standards |
+| [CLAUDE.md](CLAUDE.md) | Invariants and guidelines for LLM-assisted edits |
+| [EXAMPLES.md](EXAMPLES.md) | Worked examples of those guidelines |
+
+## Contributing
+
+Changes are almost always edits to `default.xml`; see
+[CONTRIBUTING.md](CONTRIBUTING.md). Validate with `xmllint --noout
+default.xml` and `repo manifest` before opening a pull request.
 
 ## License
 
