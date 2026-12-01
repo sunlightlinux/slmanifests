@@ -27,7 +27,8 @@ repositories of the organization. `linux-sunlight` is the standalone kernel
 source tree being retired at 7.4, replaced as the distribution's kernel path
 by `slkernel`; `ci` holds the Jenkins pipelines, separate from the GitHub
 Actions suites inside each project. Neither is part of a development
-checkout, and the manifest does not list them.
+checkout, and the manifest does not list them; nor does it list `.github`,
+which holds the organization's GitHub profile and default community files.
 
 > **New here?** Read the [Projects](#projects) table to see what each
 > repository is, then run the [Quick Start](#quick-start) and start in the
