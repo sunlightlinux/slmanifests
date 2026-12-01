@@ -49,16 +49,16 @@ project it lists.
 
 | Project | Path | Language | Latest release | What it is |
 |---|---|---|---|---|
-| [slinit](https://github.com/sunlightlinux/slinit) | `src/init` | Go | v4.1.0; long-term support v4.0.6 | Init system and service manager (PID 1), dinit-compatible |
-| [slinstaller](https://github.com/sunlightlinux/slinstaller) | `src/installer` | Go | v2.3.1 | UEFI-only system installer; reads clr-installer's config format, written clean-room with clr-installer as a design reference only |
-| [slpam](https://github.com/sunlightlinux/slpam) | `src/pam` | C | v1.11.0 | PAM module (`pam_slinit.so`) that registers logins with slinit-logind; C because it is loaded into login, sshd, gdm and su |
-| [slkernel](https://github.com/sunlightlinux/slkernel) | `kernel` | none (packaging and CI) | tag `7.3.0-lowlatency-sunlight-nf5`, no GitHub release | Low-latency kernel recipe and patches; the source lives on the `next`, `next-full`, `mainline-check` and `mainline-check-full` branches |
-| [slpkgs](https://github.com/sunlightlinux/slpkgs) | `pkgs` | shell (xbps-src templates) | none | `void-packages` fork rebranded to Sunlight Linux; its package delta is not on a public branch yet |
+| [slinit](https://github.com/sunlightlinux/slinit) | `src/init` | Go | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slinit?sort=semver&label=); long-term support: the 4.0 line | Init system and service manager (PID 1), dinit-compatible |
+| [slinstaller](https://github.com/sunlightlinux/slinstaller) | `src/installer` | Go | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slinstaller?sort=semver&label=) | UEFI-only system installer; reads clr-installer's config format, written clean-room with clr-installer as a design reference only |
+| [slpam](https://github.com/sunlightlinux/slpam) | `src/pam` | C | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slpam?sort=semver&label=) | PAM module (`pam_slinit.so`) that registers logins with slinit-logind; C because it is loaded into login, sshd, gdm and su |
+| [slkernel](https://github.com/sunlightlinux/slkernel) | `kernel` | C (the Linux tree; `main` holds docs and CI) | tags `7.3.0-lowlatency-sunlight-n<N>` / `nf<N>`, no GitHub releases | The kernel: AOSP's `android-mainline` branches merged by CI (`mainline-check`, `mainline-check-full`) plus Sunlight's patches (`next`, `next-full`), shipped as `linux-next` and `linux-next-full`; the recipe and `.config` live in slpkgs |
+| [slpkgs](https://github.com/sunlightlinux/slpkgs) | `pkgs` | shell (xbps-src templates) | none | `void-packages` fork rebranded to Sunlight Linux; the Sunlight package delta is on its `next` branch |
 | [sldocs](https://github.com/sunlightlinux/sldocs) | `docs` | Markdown | none | Requirements, specs, plans, the known-good configuration and the record of bugs and fixes |
 | [slmanifests](https://github.com/sunlightlinux/slmanifests) | `manifests` | XML | none | This repository, checked out into the tree |
 
-Releases and tags as of 2026-11-28, from `git tag` in each checkout and `gh
-release list` / `gh api` on GitHub.
+The release column is read live from each repository's tags. slkernel's tags
+are listed in [its README](https://github.com/sunlightlinux/slkernel#versions-and-tags).
 
 After `repo sync` the tree looks like:
 
