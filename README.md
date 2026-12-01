@@ -1,5 +1,10 @@
 # slmanifests
 
+[![repo manifest](https://img.shields.io/badge/repo-manifest-555)](default.xml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
+<sub>Part of **[Sunlight Linux](https://github.com/sunlightlinux)** · [slinit](https://github.com/sunlightlinux/slinit) · [slpam](https://github.com/sunlightlinux/slpam) · [slinstaller](https://github.com/sunlightlinux/slinstaller) · [slkernel](https://github.com/sunlightlinux/slkernel) · [slpkgs](https://github.com/sunlightlinux/slpkgs) · [sldocs](https://github.com/sunlightlinux/sldocs) · **slmanifests**</sub>
+
 **The `repo` tool manifest for Sunlight Linux: one file, `default.xml`, that
 lists the seven repositories of a full source checkout and where each lands
 in the tree.** `repo init` plus `repo sync` clones all of them; nothing here
