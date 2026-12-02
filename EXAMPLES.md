@@ -67,7 +67,7 @@ questions are what matters, not which repo they are asked about.
 > 1. **Raise `sync-j`** — more parallel project fetches. Helps with many
 >    projects; we only have seven, so the win is small and it can hammer the
 >    server.
-> 2. **Shallow clones** — `clone-depth="1"` per project (or `repo sync
+> 2. **Shallow clones** — `clone-depth="1"` per project (or `repo init
 >    --depth=1`) skips history. Big disk/time win, but breaks `git log` and
 >    bisect in the checkout.
 > 3. **Partial clone** — `repo init --partial-clone` fetches blobs on demand.
@@ -289,12 +289,15 @@ Plan:
    `repo manifest -r -o release-alpha-2.0.xml`.
    Verify: the file lists a real revision="<sha>" per project; `xmllint
    --noout release-alpha-2.0.xml` passes.
-3. Sanity-check the snapshot resolves and reproduces the tree:
-   `repo init -u <url> -m release-alpha-2.0.xml && repo manifest`.
-   Verify: resolved revisions match the SHAs from step 2.
-4. Commit `release-alpha-2.0.xml` (a new file), leaving default.xml tracking
-   main.
+3. Commit `release-alpha-2.0.xml` (a new file) on a branch of your fork,
+   leaving default.xml tracking main.
    Verify: `git diff` shows only the new snapshot; default.xml unchanged.
+4. Sanity-check the snapshot resolves and reproduces the tree, from a fresh
+   directory: `repo init -u <fork-url> -b <branch> -m release-alpha-2.0.xml
+   && repo manifest`. `-m` reads the file from the manifest repository, so
+   it has to be committed and pushed first; before that, `repo init` stops
+   with "manifest release-alpha-2.0.xml not found".
+   Verify: resolved revisions match the SHAs from step 2.
 ```
 
 The tracking manifest stays on `main`; the release lives in its own pinned

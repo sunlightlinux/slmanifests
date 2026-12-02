@@ -44,7 +44,10 @@ repo sync -j4
 ```
 
 `repo init` clones this manifest; `repo sync` clones (or updates) every
-project it lists.
+project it lists, checked out on a detached HEAD at `main`. slkernel
+carries the Linux history (GitHub puts the repository at about 3 GB), so
+the first full sync is long; `repo sync <project>...` fetches only the
+projects named, for example `repo sync sldocs slinit`.
 
 ## Projects
 
@@ -89,8 +92,10 @@ keeps the other branches current: the kernel source is on `next`,
 `next-full`, `mainline-check` and `mainline-check-full` of `slkernel`, and
 `slpkgs` mirrors void-packages on `mainline-check` and carries the Sunlight
 package delta, which packages are built from, on `next`. After `repo sync`,
-switch branches inside `kernel/` or `pkgs/` to work on them; the manifest
-does not select them.
+switch branches inside `kernel/` or `pkgs/` to work on them, for example
+`git -C kernel checkout -b next slgh/next`; the manifest does not select
+them. A plain `repo sync` fetches every branch; `repo sync -c` fetches only
+`main` and leaves those branches out.
 
 ## Releases
 
