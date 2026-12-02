@@ -53,13 +53,15 @@ project it lists.
 | [slinit](https://github.com/sunlightlinux/slinit) | `src/init` | Go | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slinit?sort=semver&label=); long-term support: the 4.0 line | Init system and service manager (PID 1), dinit-compatible |
 | [slinstaller](https://github.com/sunlightlinux/slinstaller) | `src/installer` | Go | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slinstaller?sort=semver&label=) | UEFI-only system installer; reads clr-installer's config format, written clean-room with clr-installer as a design reference only |
 | [slpam](https://github.com/sunlightlinux/slpam) | `src/pam` | C | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slpam?sort=semver&label=) | PAM module (`pam_slinit.so`) that registers logins with slinit-logind; C because it is loaded into login, sshd, gdm and su |
-| [slkernel](https://github.com/sunlightlinux/slkernel) | `kernel` | C (the Linux tree; `main` holds docs and CI) | tags `7.3.0-lowlatency-sunlight-n<N>` / `nf<N>`, no GitHub releases | The kernel: AOSP's `android-mainline` branches merged by CI (`mainline-check`, `mainline-check-full`) plus Sunlight's patches (`next`, `next-full`), shipped as `linux-next` and `linux-next-full`; the recipe and `.config` live in slpkgs |
-| [slpkgs](https://github.com/sunlightlinux/slpkgs) | `pkgs` | shell (xbps-src templates) | none | `void-packages` fork rebranded to Sunlight Linux; the Sunlight package delta is on its `next` branch |
-| [sldocs](https://github.com/sunlightlinux/sldocs) | `docs` | Markdown | none | Requirements, specs, plans, the known-good configuration and the record of bugs and fixes |
+| [slkernel](https://github.com/sunlightlinux/slkernel) | `kernel` | C (the Linux tree; `main` holds docs and CI) | [tags](https://github.com/sunlightlinux/slkernel/tags) `7.3.0-lowlatency-sunlight-n<N>` / `nf<N>`, no GitHub releases | The kernel: AOSP's `android-mainline` branches merged by CI (`mainline-check`, `mainline-check-full`) plus Sunlight's patches (`next`, `next-full`), shipped as `linux-next` and `linux-next-full`; the recipe and `.config` live in slpkgs |
+| [slpkgs](https://github.com/sunlightlinux/slpkgs) | `pkgs` | shell (xbps-src templates) | none; its `next-<date>-<hex>` tags only keep replaced `next` tips reachable | `void-packages` fork rebranded to Sunlight Linux; the Sunlight package delta is on its `next` branch |
+| [sldocs](https://github.com/sunlightlinux/sldocs) | `docs` | Markdown | none | Requirements, specs, plans, the known-good configuration, how AI agents are used, and findings: bugs, fixes and what hid them |
 | [slmanifests](https://github.com/sunlightlinux/slmanifests) | `manifests` | XML | none | This repository, checked out into the tree |
 
-The release column is read live from each repository's tags. slkernel's tags
-are listed in [its README](https://github.com/sunlightlinux/slkernel#versions-and-tags).
+The badges in the release column are read live from each repository's tags.
+slkernel has two tag series, one per branch, so it links to its
+[tags page](https://github.com/sunlightlinux/slkernel/tags) instead; what a
+tag promises is in [its README](https://github.com/sunlightlinux/slkernel#versions-and-tags).
 
 After `repo sync` the tree looks like:
 
@@ -85,7 +87,8 @@ Tracking `main` does not always give you the project's content. In
 `slkernel` and `slpkgs`, `main` holds only the documentation and the CI that
 keeps the other branches current: the kernel source is on `next`,
 `next-full`, `mainline-check` and `mainline-check-full` of `slkernel`, and
-`slpkgs` mirrors void-packages on `mainline-check`. After `repo sync`,
+`slpkgs` mirrors void-packages on `mainline-check` and carries the Sunlight
+package delta, which packages are built from, on `next`. After `repo sync`,
 switch branches inside `kernel/` or `pkgs/` to work on them; the manifest
 does not select them.
 
