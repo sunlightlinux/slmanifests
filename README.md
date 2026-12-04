@@ -6,14 +6,14 @@
 <sub>Part of **[Sunlight Linux](https://github.com/sunlightlinux)** · [slinit](https://github.com/sunlightlinux/slinit) · [slpam](https://github.com/sunlightlinux/slpam) · [slinstaller](https://github.com/sunlightlinux/slinstaller) · [slkernel](https://github.com/sunlightlinux/slkernel) · [slpkgs](https://github.com/sunlightlinux/slpkgs) · [sldocs](https://github.com/sunlightlinux/sldocs) · **slmanifests**</sub>
 
 **The `repo` tool manifest for Sunlight Linux: one file, `default.xml`, that
-lists the seven repositories of a full source checkout and where each lands
+lists the eight repositories of a full source checkout and where each lands
 in the tree.** `repo init` plus `repo sync` clones all of them; nothing here
 is built or run.
 
 | Project | Details |
 |---|---|
 | **Releases** | None. Every project tracks `main`; no `release-<tag>.xml` snapshot has been committed yet (see [Releases](#releases)) |
-| **Contract** | [CLAUDE.md](CLAUDE.md) — seven projects, one remote (`slgh`, HTTPS only), no pinned SHAs in `default.xml` |
+| **Contract** | [CLAUDE.md](CLAUDE.md) — eight projects, one remote (`slgh`, HTTPS only), no pinned SHAs in `default.xml` |
 | **Requires** | Google's [`repo`](https://gerrit.googlesource.com/git-repo) tool and `git`; `xmllint` to validate an edit |
 | **License** | [Apache 2.0](LICENSE) |
 
@@ -27,8 +27,7 @@ repositories of the organization. `linux-sunlight` is the standalone kernel
 source tree being retired at 7.4, replaced as the distribution's kernel path
 by `slkernel`; `ci` holds the Jenkins pipelines, separate from the GitHub
 Actions suites inside each project. Neither is part of a development
-checkout, and the manifest does not list them; nor does it list `.github`,
-which holds the organization's GitHub profile and default community files.
+checkout, and the manifest does not list them.
 
 > **New here?** Read the [Projects](#projects) table to see what each
 > repository is, then run the [Quick Start](#quick-start) and start in the
@@ -60,6 +59,7 @@ projects named, for example `repo sync sldocs slinit`.
 | [slpkgs](https://github.com/sunlightlinux/slpkgs) | `pkgs` | shell (xbps-src templates) | none; its `next-<date>-<hex>` tags only keep replaced `next` tips reachable | `void-packages` fork rebranded to Sunlight Linux; the Sunlight package delta is on its `next` branch |
 | [sldocs](https://github.com/sunlightlinux/sldocs) | `docs` | Markdown | none | Requirements, specs, plans, the known-good configuration, how AI agents are used, and findings: bugs, fixes and what hid them |
 | [slmanifests](https://github.com/sunlightlinux/slmanifests) | `manifests` | XML | none | This repository, checked out into the tree |
+| [.github](https://github.com/sunlightlinux/.github) | `org` | Markdown | none | The organization's GitHub profile and the default community files (code of conduct, contributing, security policy) that a repository without its own copy inherits |
 
 The badges in the release column are read live from each repository's tags.
 slkernel has two tag series, one per branch, so it links to its
@@ -74,6 +74,7 @@ After `repo sync` the tree looks like:
 ├── pkgs/            # slpkgs
 ├── manifests/       # slmanifests (this repo)
 ├── docs/            # sldocs
+├── org/             # .github (organization profile, community files)
 └── src/
     ├── init/        # slinit
     ├── installer/   # slinstaller

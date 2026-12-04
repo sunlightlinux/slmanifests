@@ -30,12 +30,12 @@ near-synonyms that change behavior:
 - Where should it land — top-level `ci/`, or under `src/`? (`path`.)
 - Does it track `main` like everything else, or a different branch?
   (`revision` overrides the default.)
-- Is `ci` even in scope? The manifest deliberately lists seven projects,
+- Is `ci` even in scope? The manifest deliberately lists eight projects,
   and CI repos are excluded on purpose.
 
 **What should happen (surface the choice):**
 
-> The manifest currently tracks seven projects on purpose, and CI repos
+> The manifest currently tracks eight projects on purpose, and CI repos
 > are deliberately not among them. Before I add one:
 >
 > 1. Exact repo name under `github.com/sunlightlinux/` — `ci` or `slci`?
@@ -65,7 +65,7 @@ questions are what matters, not which repo they are asked about.
 > "Faster sync" could mean several things, with different blast radius:
 >
 > 1. **Raise `sync-j`** — more parallel project fetches. Helps with many
->    projects; we only have seven, so the win is small and it can hammer the
+>    projects; we only have eight, so the win is small and it can hammer the
 >    server.
 > 2. **Shallow clones** — `clone-depth="1"` per project (or `repo init
 >    --depth=1`) skips history. Big disk/time win, but breaks `git log` and
@@ -98,7 +98,7 @@ together."
 …with four extra files, each holding one or two `<project>` lines, plus
 `groups="kernel"` / `groups="userland"` annotations everywhere.
 
-**Problem:** there are seven projects. Splitting them across four `<include>`
+**Problem:** there are eight projects. Splitting them across four `<include>`
 files and a group taxonomy adds indirection nobody can follow, for a tree that
 fits on one screen.
 
@@ -310,7 +310,7 @@ file.
 | Principle | Anti-pattern | Fix |
 |---|---|---|
 | Think Before Coding | Silently picks `name`/`path`/`revision` for a new project | List the choices; ask which repo, path, and branch |
-| Simplicity First | `<include>` splitting + group taxonomy for seven projects | One `default.xml`; add `groups=` in place only when needed |
+| Simplicity First | `<include>` splitting + group taxonomy for eight projects | One `default.xml`; add `groups=` in place only when needed |
 | Surgical Changes | Reorders, re-indents, adds `upstream=`/`clone-depth=` while adding one project | Add the single `<project>` line; nothing else moves |
 | Goal-Driven | Changes `name` + `revision` on a hunch for a sync failure | Reproduce with `repo manifest`/`git ls-remote`, then fix the real cause |
 

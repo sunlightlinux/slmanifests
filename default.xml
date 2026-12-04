@@ -49,4 +49,11 @@
   <!-- This manifest repo itself, checked out into the tree. -->
   <project name="slmanifests" path="manifests" />
 
+  <!-- The organization's GitHub profile and the default community files
+       (code of conduct, contributing, security policy) that every
+       repository without its own copy inherits. Checked out as org/:
+       a path named .github would be hidden, and would read as the
+       tree's own GitHub configuration. -->
+  <project name=".github" path="org" />
+
 </manifest>
