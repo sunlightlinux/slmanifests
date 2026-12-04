@@ -34,6 +34,11 @@ This repository contains no code — just `default.xml`, the manifest that tells
 ### Testing
 
 - **Well-formedness:** `xmllint --noout default.xml`
+- **What CI runs** (the `check manifest` workflow), and you can run first:
+  `.github/scripts/check-manifest.sh` checks the form of `default.xml` and
+  that the README's Projects table lists the same projects and paths;
+  `.github/scripts/check-manifest.sh --sync` does a real, shallow `repo sync`
+  in a temporary directory and fails when a project is not fetched.
 - **Resolution:** in a scratch directory,
   ```bash
   repo init -u <your-fork-url> -b <your-branch>

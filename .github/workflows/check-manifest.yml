@@ -1,0 +1,55 @@
+# Proves that the manifest still does the one thing it is for: a
+# `repo sync` of it fetches every project it lists.
+#
+# Why this exists: nothing in slmanifests is built or run, so a mistake
+# in default.xml is invisible until somebody bootstraps a fresh tree.
+# A project whose repository `repo` cannot fetch was added that way and
+# stayed unnoticed, because nobody syncs from scratch every day.
+#
+# Two jobs. `form` checks what can be checked offline: the XML is well
+# formed, there is one HTTPS remote, nothing is pinned to a SHA, names
+# and paths are unique, and the README's Projects table lists the same
+# projects at the same paths. `sync` runs the real tool: `repo init`
+# on the checked-out default.xml and a shallow `repo sync`, then looks
+# for every path. Shallow and current-branch-only, the whole tree is
+# about 55 MB and takes seconds: slkernel's `main` holds documentation,
+# not the Linux history.
+#
+# It runs weekly too, because the manifest can break without changing:
+# a project renamed, made private or converted on GitHub fails the sync
+# of an untouched default.xml.
+name: check manifest
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '41 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  form:
+    name: default.xml and the README agree
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: .github/scripts/check-manifest.sh
+
+  sync:
+    name: repo sync fetches every project
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install repo
+        run: |
+          mkdir -p "$HOME/bin"
+          curl -sSfL --retry 3 -o "$HOME/bin/repo" \
+            https://storage.googleapis.com/git-repo-downloads/repo
+          chmod +x "$HOME/bin/repo"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+      - run: .github/scripts/check-manifest.sh --sync
