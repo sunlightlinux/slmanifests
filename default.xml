@@ -35,6 +35,12 @@
   <!-- System installer. -->
   <project name="slinstaller" path="src/installer" />
 
+  <!-- XBPS, the package manager, ported to Go as a drop-in replacement
+       for the C tools. Early: the read side only (xbps-query,
+       xbps-uhelper, xbps-digest); the distribution still installs with
+       the C xbps. -->
+  <project name="slxbps" path="src/xbps" />
+
   <!-- PAM module (pam_slinit.so) talking to slinit-logind over login1.
        C, not Go: a PAM module is dlopened into login, sshd, gdm and su,
        and a Go shared object would put the Go runtime in every one of

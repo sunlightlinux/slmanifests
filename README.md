@@ -3,17 +3,17 @@
 [![repo manifest](https://img.shields.io/badge/repo-manifest-555)](default.xml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-<sub>Part of **[Sunlight Linux](https://github.com/sunlightlinux)** · [slinit](https://github.com/sunlightlinux/slinit) · [slpam](https://github.com/sunlightlinux/slpam) · [slinstaller](https://github.com/sunlightlinux/slinstaller) · [slkernel](https://github.com/sunlightlinux/slkernel) · [slpkgs](https://github.com/sunlightlinux/slpkgs) · [sldocs](https://github.com/sunlightlinux/sldocs) · **slmanifests**</sub>
+<sub>Part of **[Sunlight Linux](https://github.com/sunlightlinux)** · [slinit](https://github.com/sunlightlinux/slinit) · [slpam](https://github.com/sunlightlinux/slpam) · [slinstaller](https://github.com/sunlightlinux/slinstaller) · [slkernel](https://github.com/sunlightlinux/slkernel) · [slpkgs](https://github.com/sunlightlinux/slpkgs) · [slxbps](https://github.com/sunlightlinux/slxbps) · [sldocs](https://github.com/sunlightlinux/sldocs) · **slmanifests**</sub>
 
 **The `repo` tool manifest for Sunlight Linux: one file, `default.xml`, that
-lists the eight repositories of a full source checkout and where each lands
+lists the nine repositories of a full source checkout and where each lands
 in the tree.** `repo init` plus `repo sync` clones all of them; nothing here
 is built or run.
 
 | Project | Details |
 |---|---|
 | **Releases** | None. Every project tracks `main`; no `release-<tag>.xml` snapshot has been committed yet (see [Releases](#releases)) |
-| **Contract** | [CLAUDE.md](CLAUDE.md) — eight projects, one remote (`slgh`, HTTPS only), no pinned SHAs in `default.xml` |
+| **Contract** | [CLAUDE.md](CLAUDE.md) — nine projects, one remote (`slgh`, HTTPS only), no pinned SHAs in `default.xml` |
 | **Requires** | Google's [`repo`](https://gerrit.googlesource.com/git-repo) tool and `git`; `xmllint` to validate an edit |
 | **License** | [Apache 2.0](LICENSE) |
 
@@ -54,6 +54,7 @@ projects named, for example `repo sync sldocs slinit`.
 |---|---|---|---|---|
 | [slinit](https://github.com/sunlightlinux/slinit) | `src/init` | Go | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slinit?sort=semver&label=); long-term support: the 4.0 line | Init system and service manager (PID 1), dinit-compatible |
 | [slinstaller](https://github.com/sunlightlinux/slinstaller) | `src/installer` | Go | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slinstaller?sort=semver&label=) | UEFI-only system installer; reads clr-installer's config format, written clean-room with clr-installer as a design reference only |
+| [slxbps](https://github.com/sunlightlinux/slxbps) | `src/xbps` | Go | none | The XBPS package manager ported to Go, as a drop-in replacement for the C tools; early: the read side only (`xbps-query`, `xbps-uhelper`, `xbps-digest`), the distribution still installs with the C xbps |
 | [slpam](https://github.com/sunlightlinux/slpam) | `src/pam` | C | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slpam?sort=semver&label=) | PAM module (`pam_slinit.so`) that registers logins with slinit-logind; C because it is loaded into login, sshd, gdm and su |
 | [slkernel](https://github.com/sunlightlinux/slkernel) | `kernel` | C (the Linux tree; `main` holds docs and CI) | [tags](https://github.com/sunlightlinux/slkernel/tags) `7.3.0-lowlatency-sunlight-n<N>` / `nf<N>`, no GitHub releases | The kernel: AOSP's `android-mainline` branches merged by CI (`mainline-check`, `mainline-check-full`) plus Sunlight's patches (`next`, `next-full`), shipped as `linux-next` and `linux-next-full`; the recipe and `.config` live in slpkgs |
 | [slpkgs](https://github.com/sunlightlinux/slpkgs) | `pkgs` | shell (xbps-src templates) | none; its `next-<date>-<hex>` tags only keep replaced `next` tips reachable | `void-packages` fork rebranded to Sunlight Linux; the Sunlight package delta is on its `next` branch |
@@ -78,7 +79,8 @@ After `repo sync` the tree looks like:
 └── src/
     ├── init/        # slinit
     ├── installer/   # slinstaller
-    └── pam/         # slpam
+    ├── pam/         # slpam
+    └── xbps/        # slxbps
 ```
 
 ## Branch Model
