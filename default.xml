@@ -36,9 +36,9 @@
   <project name="slinstaller" path="src/installer" />
 
   <!-- XBPS, the package manager, ported to Go as a drop-in replacement
-       for the C tools. Early: the read side only (xbps-query,
-       xbps-uhelper, xbps-digest); the distribution still installs with
-       the C xbps. -->
+       for the C tools: all 16 xbps-* tools, plus the slxbps front end.
+       Not yet used on real systems; the distribution still installs
+       with the C xbps. -->
   <project name="slxbps" path="src/xbps" />
 
   <!-- PAM module (pam_slinit.so) talking to slinit-logind over login1.
